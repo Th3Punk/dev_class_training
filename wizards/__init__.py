@@ -1,0 +1,2 @@
+from . import bdev_training_create_training_wizard
+from . import create_class_training_wizard

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="create_class_training_wizard_view_form" model="ir.ui.view">
+            <field name="name">Create training</field>
+            <field name="model">bdev_class_training.wizard.create_class_training</field>
+            <field name="arch" type="xml">
+                <form string="create_training_wizard_form" create="0" edit="0">
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="button_previous" string="Previous" icon="fa-chevron-left" class="btn btn-secondary"/>
+                            <button string="Cancel" class="btn-warning" icon="fa-times" special="cancel"/>
+                            <button type="object" name="button_save" string="Save" icon="fa-save" class="btn btn-success" invisible="state != 'review'"/>
+                            <button type="object" name="button_next" string="Next" icon="fa-chevron-right" class="btn btn-secondary"/>
+                        </div>
+                        <group string="Base data" invisible="state not in ['base_data', 'review']">
+                            <group>
+                                <field name="room_id"/>
+                                <field name="start_date"/>
+                                <field name="room_occupancy" invisible="room_id == False"/>
+                            </group>
+                            <group>
+                                <field name="trainer_id"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+                        <group string="Competences" invisible="state not in ['select_competences', 'review']">
+                            <field name="competence_ids" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Employees" invisible="state not in ['add_employees', 'review']">
+                            <field name="partner_ids" nolabel="1" colspan="2"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="create_class_training_wizard_action" model="ir.actions.act_window">
+            <field name="name">Create class training</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">bdev_class_training.wizard.create_class_training</field>
+            <field name="view_mode">form</field>
+        </record>
+
+    </data>
+</odoo>

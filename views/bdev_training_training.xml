@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="training_inherit_bdev_class_training" model="ir.ui.view">
+            <field name="name">Training</field>
+            <field name="model">bdev_training.training</field>
+            <field name="inherit_id" ref="bdev_training.training_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='trainer_id']" position="after">
+                    <field name="class_training_id" invisible="class_training_id == False"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

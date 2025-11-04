@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="room_view_form" model="ir.ui.view">
+            <field name="name">Room</field>
+            <field name="model">bdev_class_training.room</field>
+            <field name="arch" type="xml">
+                <form string="room_form">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1><field name="name" placeholder="Name"/></h1>
+                        </div>
+                        <group>
+                            <field name="capacity"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="room_action" model="ir.actions.act_window">
+            <field name="name">Classes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">bdev_class_training.room</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

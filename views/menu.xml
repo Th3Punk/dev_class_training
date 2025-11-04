@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="class_training_root_menu" name="Class Training" parent="bdev_training.training_root_menu">
+            <menuitem id="room_menu_action" name="Room" action="room_action"/>
+            <menuitem id="class_training_menu_action" name="Class training" action="class_training_action"/>
+        </menuitem>
+
+    </data>
+</odoo>

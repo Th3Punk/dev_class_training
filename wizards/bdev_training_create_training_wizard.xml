@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="bdev_training_create_wizard_inherit_bdev_class_training" model="ir.ui.view">
+            <field name="name">Training Create</field>
+            <field name="model">bdev_training.wizard.create_training</field>
+            <field name="inherit_id" ref="bdev_training.create_training_wizard_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/group/field[@name='competence_ids']" position="after">
+                        <group>
+                            <field name="is_class_training"/>
+                        </group>
+                        <group>
+                            <field name="room_id" invisible="is_class_training == False"/>
+                        </group>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>
